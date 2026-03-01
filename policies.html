@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Terms — VoiceInsight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f1a;
+      --bg-card: #1a1a2e;
+      --accent-1: #7c3aed;
+      --accent-2: #3b82f6;
+      --accent-gradient: linear-gradient(135deg, #7c3aed, #3b82f6);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(255,255,255,0.08);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(15, 15, 26, 0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--accent-gradient);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    /* ── LAYOUT ──────────────────────────────────────────── */
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 60px;
+      padding: 60px 40px 100px;
+      align-items: start;
+    }
+
+    /* ── SIDEBAR ──────────────────────────────────────────── */
+    .toc {
+      position: sticky;
+      top: 80px;
+    }
+
+    .toc-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .toc ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc ul li a {
+      display: block;
+      padding: 7px 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+      border-left: 2px solid transparent;
+    }
+
+    .toc ul li a:hover {
+      background: rgba(124,58,237,0.1);
+      color: var(--text);
+      border-left-color: var(--accent-1);
+    }
+
+    /* ── CONTENT ─────────────────────────────────────────── */
+    .policy-header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-header .tag {
+      display: inline-block;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      color: #a78bfa;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .policy-header h1 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .policy-header .meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ── SECTIONS ────────────────────────────────────────── */
+    .policy-section {
+      margin-bottom: 60px;
+      scroll-margin-top: 100px;
+    }
+
+    .policy-section h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .policy-section h2 .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--accent-gradient);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .policy-section h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 8px;
+    }
+
+    .policy-section p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+
+    .policy-section ul,
+    .policy-section ol {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .policy-section li {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .policy-section strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── CONTACT BOX ──────────────────────────────────────── */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .contact-row .label {
+      color: var(--text-muted);
+      min-width: 80px;
+      font-weight: 500;
+    }
+
+    .contact-row a {
+      color: #a78bfa;
+      text-decoration: none;
+    }
+
+    .contact-row a:hover { text-decoration: underline; }
+
+    /* ── COMPLIANCE CHIPS ─────────────────────────────────── */
+    .compliance-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .page-footer {
+      background: #080810;
+      border-top: 1px solid var(--border);
+      padding: 32px 40px;
+      text-align: center;
+    }
+
+    .page-footer p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .page-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .page-footer a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 860px) {
+      nav { padding: 14px 20px; }
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        padding: 40px 20px 80px;
+        gap: 0;
+      }
+      .toc { display: none; }
+      .page-footer { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ───────────────────────────────────────────── -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <span class="logo-icon">🎙</span>
+      VoiceInsight
+    </a>
+    <a class="back-link" href="index.html">
+      ← Back to Home
+    </a>
+  </nav>
+
+  <!-- ── PAGE LAYOUT ───────────────────────────────────── -->
+  <div class="page-wrapper">
+
+    <!-- Sidebar TOC -->
+    <aside class="toc">
+      <div class="toc-title">On this page</div>
+      <ul>
+        <li><a href="#privacy">1. Privacy Policy</a></li>
+        <li><a href="#terms">2. Terms of Service</a></li>
+        <li><a href="#ai">3. AI Transparency</a></li>
+        <li><a href="#contact">4. Contact</a></li>
+        <li><a href="#appstore">5. App Store Compliance</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main>
+
+      <div class="policy-header">
+        <div class="tag">Legal &amp; Compliance</div>
+        <h1>VoiceInsight Legal Bundle</h1>
+        <p class="meta">
+          <strong>App Name:</strong> VoiceInsight &nbsp;&bull;&nbsp;
+          <strong>Last Updated:</strong> March 1, 2026
+        </p>
+      </div>
+
+      <!-- ── 1. PRIVACY POLICY ──────────────────────────── -->
+      <section class="policy-section" id="privacy">
+        <h2><span class="section-num">1</span> Privacy Policy</h2>
+
+        <h3>1.1 Overview</h3>
+        <p>
+          VoiceInsight is an AI-powered voice recording and summarization mobile application.
+          This Privacy Policy explains how user data is handled.
+        </p>
+
+        <h3>1.2 Information We Collect</h3>
+        <p>VoiceInsight does <strong>not</strong> collect, store, or transmit personal data to its own servers.</p>
+        <p>All user data, including:</p>
+        <ul>
+          <li>Voice recordings</li>
+          <li>Transcripts</li>
+          <li>AI-generated summaries</li>
+          <li>Key points</li>
+        </ul>
+        <p>is stored locally on the user's device only.</p>
+        <p>
+          Users provide their own OpenAI API key, which is stored securely on the device
+          and is <strong>never</strong> transmitted to VoiceInsight servers.
+        </p>
+
+        <h3>1.3 How Data is Used</h3>
+        <p>All processing occurs either:</p>
+        <ul>
+          <li>Locally on the user's device, or</li>
+          <li>Directly between the user's device and OpenAI using the user's API key.</li>
+        </ul>
+        <p>VoiceInsight does not access or store user data.</p>
+
+        <h3>1.4 Third-Party Processing</h3>
+        <ul>
+          <li>OpenAI processes data only when the user initiates a request via their API key.</li>
+          <li>VoiceInsight does not proxy, intercept, or store this data.</li>
+          <li>No data is sold or shared for advertising.</li>
+        </ul>
+
+        <h3>1.5 Data Storage &amp; Retention</h3>
+        <ul>
+          <li>All data remains on the device.</li>
+          <li>Device-level backups (iCloud, Google Backup) are governed by respective platform providers.</li>
+          <li>Users are responsible for managing and deleting their data.</li>
+        </ul>
+
+        <h3>1.6 Security Measures</h3>
+        <ul>
+          <li>HTTPS encryption for network communications</li>
+          <li>Secure local storage (Keychain / Encrypted Storage)</li>
+          <li>API keys are never logged or transmitted to the developer</li>
+        </ul>
+
+        <h3>1.7 Children's Privacy</h3>
+        <p>
+          Not intended for children under 13. No data is knowingly collected from children.
+        </p>
+      </section>
+
+      <!-- ── 2. TERMS OF SERVICE ────────────────────────── -->
+      <section class="policy-section" id="terms">
+        <h2><span class="section-num">2</span> Terms of Service</h2>
+
+        <h3>2.1 Acceptance of Terms</h3>
+        <p>By using VoiceInsight, you agree to be bound by these Terms.</p>
+
+        <h3>2.2 Description of Service</h3>
+        <p>VoiceInsight allows users to:</p>
+        <ul>
+          <li>Record audio</li>
+          <li>Generate transcripts</li>
+          <li>Create AI summaries</li>
+          <li>Extract key points</li>
+        </ul>
+        <p>All data remains local; the App does not provide cloud storage.</p>
+
+        <h3>2.3 OpenAI API Usage</h3>
+        <ul>
+          <li>Users provide their own OpenAI API key for AI features.</li>
+          <li>All requests go directly from device to OpenAI.</li>
+          <li>Users are responsible for OpenAI billing.</li>
+          <li>VoiceInsight does not store API keys or control OpenAI services.</li>
+        </ul>
+
+        <h3>2.4 User Responsibilities</h3>
+        <p>Users agree not to:</p>
+        <ul>
+          <li>Upload or process illegal content</li>
+          <li>Violate intellectual property rights</li>
+          <li>Harass or harm others</li>
+          <li>Reverse engineer or exploit the App</li>
+        </ul>
+
+        <h3>2.5 AI-Generated Content Disclaimer</h3>
+        <ul>
+          <li>AI-generated outputs may contain errors</li>
+          <li>Results may omit details</li>
+          <li>Users must verify accuracy; do not rely on AI for professional advice</li>
+        </ul>
+
+        <h3>2.6 Limitation of Liability</h3>
+        <p>VoiceInsight and the developer are not liable for:</p>
+        <ul>
+          <li>Data loss</li>
+          <li>AI inaccuracies</li>
+          <li>OpenAI outages</li>
+          <li>Indirect or consequential damages</li>
+        </ul>
+
+        <h3>2.7 Service Availability &amp; Termination</h3>
+        <ul>
+          <li>The App may be updated, modified, or discontinued without notice</li>
+          <li>Access may be suspended for Terms violations</li>
+        </ul>
+
+        <h3>2.8 Changes to Terms</h3>
+        <p>Continued use after changes constitutes acceptance.</p>
+
+        <h3>2.9 Governing Law</h3>
+        <p>These Terms are governed by the laws of Australia.</p>
+      </section>
+
+      <!-- ── 3. AI TRANSPARENCY ─────────────────────────── -->
+      <section class="policy-section" id="ai">
+        <h2><span class="section-num">3</span> AI Transparency &amp; Disclosure</h2>
+
+        <h3>3.1 AI Usage</h3>
+        <p>VoiceInsight uses AI services for:</p>
+        <ul>
+          <li>Transcribing recordings</li>
+          <li>Summarization</li>
+          <li>Key point extraction</li>
+        </ul>
+
+        <h3>3.2 AI Limitations</h3>
+        <ul>
+          <li>Outputs are probabilistic and may be inaccurate</li>
+          <li>Users are responsible for verifying results</li>
+          <li>AI processing occurs only via OpenAI using the user's API key</li>
+        </ul>
+
+        <h3>3.3 Billing Responsibility</h3>
+        <p>
+          Users are responsible for any OpenAI usage fees.
+          VoiceInsight does not charge for AI processing.
+        </p>
+      </section>
+
+      <!-- ── 4. CONTACT ─────────────────────────────────── -->
+      <section class="policy-section" id="contact">
+        <h2><span class="section-num">4</span> Contact Information</h2>
+
+        <div class="contact-box">
+          <div class="contact-row">
+            <span class="label">Developer</span>
+            <span>Russel Sese</span>
+          </div>
+          <div class="contact-row">
+            <span class="label">Email</span>
+            <a href="mailto:russel.sese@batchee.com">russel.sese@batchee.com</a>
+          </div>
+          <div class="contact-row">
+            <span class="label">Website</span>
+            <a href="index.html">VoiceInsight Home</a>
+          </div>
+          <div class="contact-row">
+            <span class="label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/russelsese/" target="_blank" rel="noopener">linkedin.com/in/russelsese</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 5. APP STORE COMPLIANCE ────────────────────── -->
+      <section class="policy-section" id="appstore">
+        <h2><span class="section-num">5</span> App Store Compliance Notes</h2>
+
+        <div class="compliance-chips">
+          <div class="chip">✓ Privacy Policy accessible in-app</div>
+          <div class="chip">✓ Terms of Service accessible in-app</div>
+          <div class="chip">✓ AI disclosure included</div>
+          <div class="chip">✓ Local-only storage</div>
+          <div class="chip">✓ Minimal data collection</div>
+          <div class="chip">✓ Platform backup policies followed</div>
+        </div>
+
+        <p style="margin-top:24px;">
+          Local-only storage ensures minimal data collection.
+          Device backup policies follow platform requirements (iOS).
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer class="page-footer">
+    <p>
+      &copy; 2026 Russel Sese &bull;
+      <a href="index.html">VoiceInsight Home</a> &bull;
+      <a href="mailto:russel.sese@batchee.com">russel.sese@batchee.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>

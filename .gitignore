@@ -1,0 +1,11 @@
+# Video files (too large for GitHub without LFS)
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+
+# OS files
+.DS_Store
+Thumbs.db
