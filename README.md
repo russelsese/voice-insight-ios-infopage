@@ -2,6 +2,8 @@
 
 A voice-to-text notes iOS app that lets you capture ideas, thoughts, and notes hands-free.
 
+Live Site: https://russelsese.github.io/voice-insight-ios-infopage/
+
 ## Overview
 
 VoiceInsight makes note-taking effortless by turning your voice into organized, searchable text — right on your iPhone.
